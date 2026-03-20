@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            font-family: 'Poppins', sans-serif;
+            opacity: 0;
+            transition: opacity 0.7s ease-in-out;
+        }
+
+        .container {
+            width: 380px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px 35px;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+            animation: fadeUp 0.9s ease-in-out;
+        }
+
+  @keyframes fadeUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to   { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 {
+            text-align: center;
+            color: #d63384;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 500;
+            color: #444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #ffb3c6;
+            border-radius: 10px;
+            margin: 8px 0 18px 0;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+   input:focus, select:focus {
+            border-color: #d63384;
+            box-shadow: 0 0 8px rgba(214, 51, 132, 0.4);
+            transform: scale(1.02);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .show-btn {
+            position: absolute;
+            right: 12px;
+            top: 14px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #d63384;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #d63384;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+   .btn:hover {
+            background: #b0226a;
+            transform: translateY(-2px);
+            box-shadow: 0px 4px 10px rgba(214, 51, 132, 0.3);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            color: #444;
+        }
+
+        .login-link a {
+            color: #d63384;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin: -12px 0 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body onload="document.body.style.opacity='1'">
+<div class="container">
+    <h2>Patient Registration</h2>
+    <p>Create your account</p>
+
+    <form id="regForm" action="/register" method="POST">
+
+        <label>Name</label>
+        <input type="text" name="name" id="name">
+
+        <label>Email</label>
+        <input type="email" name="email" id="email">
+        <div class="error" id="emailError">Enter a valid email!</div>
+
+        <label>Password</label>
+        <div class="password-box">
+            <input type="password" name="password" id="password">
+            <span class="show-btn" onclick="togglePass()">Show</span>
+        </div>
+
+        <label>Phone</label>
+        <input type="text" name="phone" id="phone" maxlength="10">
+        <div class="error" id="phoneError">Enter 10 digit phone number!</div>
+
+        <label>Age</label>
+        <input type="number" name="age" id="age">
+
+        <label>Gender</label>
+        <select name="gender" id="gender">
+            <option value="">Select Gender</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+        </select>
+  <button type="submit" class="btn">Register</button>
+    </form>
+</div>
+
+<script>
+
+    // Show / Hide Password
+    function togglePass() {
+        let p = document.getElementById("password");
+        let btn = document.querySelector(".show-btn");
+
+        if (p.type === "password") {
+            p.type = "text";
+            btn.textContent = "Hide";
+        } else {
+            p.type = "password";
+            btn.textContent = "Show";
+        }
+    }
+
+    // Phone number validation
+    document.getElementById("phone").addEventListener("input", function() {
+        let phone = this.value.replace(/[^0-9]/g, "");
+        this.value = phone;
+    });
+ // Email + Phone Validation before submit
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+        let email = document.getElementById("email").value;
+        let phone = document.getElementById("phone").value;
+
+        let valid = true;
+
+        if (!email.includes("@") || !email.includes(".")) {
+            document.getElementById("emailError").style.display = "block";
+            valid = false;
+        } else {
+            document.getElementById("emailError").style.display = "none";
+        }
+
+        if (phone.length !== 10) {
+            document.getElementById("phoneError").style.display = "block";
+            valid = false;
+        } else {
+            document.getElementById("phoneError").style.display = "none";
+        }
+
+        if (!valid) e.preventDefault();
+    });
+
+</script>
+
+</body>
+</html>
