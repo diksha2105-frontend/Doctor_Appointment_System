@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #b8e6ff, #e6f0ff);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            padding: 25px;
+            margin: 40px auto;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            color: #053f91;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #0568d6;
+        }
+
+        .value {
+            margin-top: 5px;
+            background: #eef5ff;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .edit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #0568d6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #034a99;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>My Profile</h2>
+
+        <div class="field">
+            <label>Name</label>
+            <div class="value">{{ patient.Name }}</div>
+        </div>
+
+        <div class="field">
+            <label>Email</label>
+            <div class="value">{{ patient.Email }}</div>
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <div class="value">{{ patient.Password }}</div>
+        </div>
+
+        <div class="field">
+            <label>Phone</label>
+            <div class="value">{{ patient.Phone }}</div>
+        </div>
+    
+        <div class="field">
+            <label>Age</label>
+            <div class="value">{{ patient.Age }}</div>
+        </div>
+
+        <div class="field">
+            <label>Gender</label>
+            <div class="value">{{ patient.Gender}}</div>
+        </div>
+
+        <div class="field">
+            <label>Created_at</label>
+            <div class="value">{{ patient.created_at }}</div>
+        </div>
+
+        <button class="edit-btn" onclick="editProfile()">Edit Profile</button>
+    </div>
+
+<script>
+    function editProfile() {
+        window.location.href = "/edit_profile";
+    }
+</script>
+
+<script>
+    // URL मधून "updated" हा parameter check करणे
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("updated") === "1") {
+        alert("Profile Updated Successfully!");
+    }
+</script>
+
+</body>
+</html>

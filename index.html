@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doctor Appointment Booking System</title>
+
+    <!-- Modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e6f0ff, #f5faff);
+        }
+
+        .navbar {
+            background: #0a63e8;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+  .hero {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #053f91;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #0a63e8;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            margin: 10px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+ .btn:hover {
+            background: #084bb4;
+            transform: translateY(-3px);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 260px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #053f91;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 15px;
+        }
+ .footer {
+            background: #053f91;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+ .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.9s ease-out;
+}
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.btn:hover {
+    transform: scale(1.08);
+    transition: 0.3s;
+}
+.hero {
+    animation: zoomBg 15s infinite alternate ease-in-out;
+}
+@keyframes zoomBg {
+    0% { background-size: 100%; }
+    100% { background-size: 110%; }
+}
+html {
+    scroll-behavior: smooth;
+}
+    </style>
+</head>
+
+<body>
+   
+    <div class="navbar">
+        Doctor Appointment Booking System
+    </div>
+
+    <div class="hero fade-in">
+        <h1>!!!Welcome to Our Doctor Appointment Booking System!!!</h1>
+        <h1>Book Your Doctor Appointment Easily</h1>
+        <p>Your health matters — book appointments anytime, anywhere.</p>
+
+        <a href="/register" class="btn">Register</a>
+         <a href="/login" class="btn">Login</a>
+     
+    </div>
+
+    <div class="features">
+        <div class="card">
+            <h3>Easy Booking</h3>
+            <p>Book your appointment with just a few clicks.</p>
+        </div>
+
+  <div class="card">
+            <h3>Certified Doctors</h3>
+            <p>Choose from trusted & experienced doctors.</p>
+        </div>
+
+        <div class="card">
+            <h3>24/7 Support</h3>
+            <p>We are here to help you anytime.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 Doctor Appointment System | All Rights Reserved
+    </div>
+   
+   <script>
+// Page load fade-in animation
+window.onload = function () {
+    document.querySelector(".fade-in").classList.add("show");
+};
+
+// Scroll reveal effect
+window.addEventListener("scroll", function () {
+    let fadeElements = document.querySelectorAll(".fade-in");
+    
+    fadeElements.forEach(el => {
+        let rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            el.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

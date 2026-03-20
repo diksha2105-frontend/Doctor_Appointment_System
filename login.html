@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Login</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+   body {
+            height: 100vh;
+            background: linear-gradient(135deg, #a78bfa, #f48fb1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 360px;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 25px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .input-group {
+            position: relative;
+            margin: 20px 0;
+        }
+  .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: transparent;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: #fff;
+            pointer-events: none;
+            transition: 0.3s;
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .input-group input:focus ~ label,
+        .input-group input:not(:placeholder-shown) ~ label {
+            top: -8px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.2);
+            padding: 0 5px;
+            border-radius: 4px;
+            opacity: 1;
+        }
+   button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #7b1fa2;
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 20px #7b1fa299;
+        }
+
+        button:hover {
+            background: #4a148c;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px #4a148ccc;
+        }
+
+        .link {
+            margin-top: 10px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .link a {
+            color: #ffeafe;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    .link a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Patient Login</h2>
+
+        <form method="POST" action="/login">
+
+            <div class="input-group">
+                <input type="email" name="email" required placeholder=" ">
+                <label>Email</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" required placeholder=" ">
+                <label>Password</label>
+            </div>
+
+            <button type="submit">Login</button>
+ 
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+    // URL मधून msg=success आला तर popup दाखव
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("msg") === "success") {
+        alert("Registration Successful! Please Login.");
+    }
+    </script>
+
+</body>
+</html>

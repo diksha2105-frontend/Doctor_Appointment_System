@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #b8e6ff, #e6f0ff);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: #0568d6;
+            padding: 18px;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .dashboard-container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .dashboard-container h1 {
+            font-size: 34px;
+            color: #053f91;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-container p {
+            font-size: 17px;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            width: 250px;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+            cursor: pointer;
+            transition: 0.3s ease;
+            backdrop-filter: blur(12px);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .card h3 {
+            color: #0568d6;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #444;
+            font-size: 14px;
+        }
+
+  /* Fade In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logout-btn {
+            margin-top: 35px;
+            padding: 12px 28px;
+            background: #ff4c4c;
+            color: white;
+            border-radius: 30px;
+            border: none;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #cc0000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        Patient Dashboard
+    </div>
+<div class="dashboard-container">
+        <h1>Welcome,<span style="color:#0056b3; font-weight:bold;">{{ name }}</span></h1>
+        <p>Manage your appointments easily</p>
+
+        <div class="cards">
+ 
+            <div class="card" onclick="openPage('/profile')">
+                <h3>My Profile</h3>
+                <p>View your accounts details.</p>
+            </div>
+
+            <div class="card" onclick="openPage('/doctor_list')">
+                <h3>Doctors List</h3>
+                <p>Check available doctors and specializations.</p>
+            </div>
+
+            <div class="card" onclick="openPage('/book_appointment')">
+                <h3>Book Appointment</h3>
+                <p>Choose a doctor and schedule your visit.</p>
+            </div>
+
+            <div class="card" onclick="openPage('/my_appointment')">
+                <h3>My Appointments</h3>
+                <p>View or cancel your appointments.</p>
+            </div>
+            
+            
+        </div>
+
+        <button class="logout-btn" onclick="openPage('/logout')">Logout</button>
+    </div>
+<script>
+        function openPage(link){
+            window.location.href = link;
+        }
+    </script>
+
+</body>
+</html>
