@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Doctors</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #e8ecf7;
+            display: flex;
+        }
+
+        .main {
+            margin-left: 230px;
+            padding: 40px;
+            width: 75%;
+        }
+
+        h1 {
+            color: #003f88;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        th {
+            background: #003f88;
+            color: white;
+            font-size: 16px;
+            padding: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e2e2;
+            font-size: 15px;
+            color: #333;
+            text-align: center;
+        }
+
+        tr:hover {
+            background: #f4f8ff;
+            transition: 0.2s ease;
+        }
+
+        .btn {
+            padding: 7px 14px;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .delete {
+            background: #d9534f;
+        }
+
+        .delete:hover {
+            background: #c12d2a;
+            transition: 0.2s;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main">
+
+        <h1>Manage Doctors</h1>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Experience</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for d in doctors %}
+            <tr>
+                <td>{{ d.Doctor_id }}</td>
+                <td>{{ d.Name }}</td>
+                <td>{{ d.Specialization }}</td>
+                <td>{{ d.Experience }} years</td>
+                <td>{{ d.Phone }}</td>
+                <td>{{ d.Email }}</td>
+                <td>
+                    <form action="/admin/delete_doctor/{{ d.Doctor_id }}" 
+                          method="POST"
+                          onsubmit="return confirm('Are you sure you want to delete this doctor?');"
+                          style="display:inline-block;">
+
+                        <button type="submit" class="btn delete">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</body>
+</html>

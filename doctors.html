@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors List</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #a8d8ff, #d9f1ff);
+        }
+
+        .header {
+            background: #0056b3;
+            padding: 15px 20px;
+            color: white;
+            font-size: 22px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #003366;
+        }
+
+        .doctor-card {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .doctor-card:hover {
+            transform: scale(1.02);
+        }
+
+        .doctor-name {
+            font-size: 22px;
+            color: #00509e;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .detail {
+            margin: 4px 0;
+            font-size: 16px;
+        }
+
+        .btn-book {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 15px;
+            background: #0056b3;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn-book:hover {
+            background: #003b80;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 14px;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #cc0000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <a href="/dashboard" class="back-btn">← Back</a>
+
+        <h2 class="title">Available Doctors</h2>
+
+        {% for d in doctors %}
+        <div class="doctor-card">
+            <div class="doctor-name">{{ d.Name }}</div>
+
+            <div class="detail"><b>Specialization:</b> {{ d.Specialization }}</div>
+            <div class="detail"><b>Experience:</b> {{ d.Experience }}</div>
+            <div class="detail"><b>Phone:</b> {{ d.Phone }}</div>
+            <div class="detail"><b>Email:</b> {{ d.Email }}</div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

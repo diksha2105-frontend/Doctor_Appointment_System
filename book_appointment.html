@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f6ff;
+            margin: 0;
+            padding: 0;
+        }
+        .box {
+            width: 420px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #999;
+        }
+        h2 { text-align: center; margin-bottom: 20px; }
+        label { font-weight: bold; margin-top: 10px; display: block; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+        }
+ button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #0066ff;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+    </style>
+
+    <script>
+        window.onload = function() {
+            let today = new Date().toISOString().split("T")[0];
+            document.getElementById("date").setAttribute("min", today);
+        };
+    </script>
+
+</head>
+<body>
+
+<div class="box">
+    <h2>Book Appointment</h2>
+
+    <!-- IMPORTANT: app.py POST route EXACT match -->
+    <form action="/book_appointment" method="POST">
+
+        <label>Select Doctor</label>
+        <select name="doctor_id" required>
+            <option value="">-- Select Doctor --</option>
+            {% for doctor in doctors %}
+                <option value="{{ doctor['Doctor_id'] }}">{{ doctor['Name'] }}</option>
+                {% endfor %}
+        </select>
+
+        <label>Select Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label>Select Time</label>
+        <input type="time" name="time" required>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+</div>
+
+</body>
+</html>

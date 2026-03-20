@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Profile</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 50px;
+        }
+        h2 {
+            text-align: center;
+        }
+        form {
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Edit Profile</h2>
+
+<form action="/doctor/update-profile/{{ doctor[0] }}" method="POST">
+
+    <label>Name</label>
+    <input type="text" name="name" value="{{ doctor[1] }}" required>
+
+    <label>Specialization</label>
+    <input type="text" name="specialization" value="{{ doctor[2] }}" required>
+
+    <label>Experience</label>
+    <input type="number" name="experience" value="{{ doctor[3] }}" required>
+
+    <label>Phone</label>
+    <input type="text" name="phone" value="{{ doctor[4] }}" required>
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{ doctor[5] }}" required>
+
+    <button type="submit">Update Profile</button>
+</form>
+
+</body>
+</html>

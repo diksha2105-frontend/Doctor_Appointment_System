@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile Updated</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+        }
+        h2 {
+            color: green;
+        }
+        p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+    </style>
+
+    <!-- Redirect after 3 seconds -->
+    <script>
+        setTimeout(function() {
+            window.location.href = "/doctor/dashboard/{{ doctor_id }}";   
+        }, 3000);
+    </script>
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Profile Updated Successfully ✔</h2>
+    <p>Your details have been updated.</p>
+    <p>Redirecting to Dashboard...</p>
+</div>
+
+</body>
+</html>
